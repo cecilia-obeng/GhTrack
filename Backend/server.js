@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import db from './config/db.js';
 import businessRoutes from './routes/businessRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 dotenv.config();
 
@@ -14,6 +15,9 @@ app.use(cors());
 app.use(express.json());
 //business routes
 app.use('/api/businesses', businessRoutes);
+
+// Authentication routes
+app.use('/api/auth', authRoutes);
 
 // Welcome route
 app.get('/', (req, res) => {
