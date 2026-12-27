@@ -567,3 +567,41 @@ export const getStockHistory = async (req, res) => {
         });
     }
 };
+// Get products with low stock
+export const getLowStockProducts = async (req, res) => {
+    try {
+        const businessId = req.user.business_id;
+
+        const [products] = await db.execute(
+            `SELECT
+                p.product_id,
+                p.product_name,
+                p.quantity,
+                p.low_stock_threshold,
+                c.category_name
+             FROM products p
+             LEFT JOIN categories c
+                ON p.category_id = c.category_id
+                AND p.business_id = c.business_id
+             WHERE p.business_id = ?
+             AND p.quantity <= p.low_stock_threshold
+             ORDER BY p.quantity ASC`,
+            [businessId]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Low-stock products retrieved successfully.',
+            total: products.length,
+            products
+        });
+
+    } catch (error) {
+        console.error('Low-stock retrieval error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve low-stock products.'
+        });
+    }
+};
