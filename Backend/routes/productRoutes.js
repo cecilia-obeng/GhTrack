@@ -4,7 +4,8 @@ import {
     getProducts,
     updateProduct,
     deleteProduct,
-    manageStock
+    manageStock,
+    getStockHistory
  
 }from '../controllers/productController.js';
 import protect from '../middleware/authMiddleware.js';
@@ -21,4 +22,6 @@ router.put('/:id', protect, updateProduct);
 router.delete('/:id', protect, deleteProduct);
 // Manage product stock
 router.post('/:id/stock', protect, manageStock);
+// Get stock movement history for a product
+router.get('/:id/stock-history', protect, getStockHistory);
 export default router;

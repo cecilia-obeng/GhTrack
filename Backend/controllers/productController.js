@@ -503,3 +503,67 @@ export const manageStock = async (req, res) => {
         connection.release();
     }
 };
+// Get stock movement history for a product
+export const getStockHistory = async (req, res) => {
+    try {
+        const productId = Number(req.params.id);
+        const businessId = req.user.business_id;
+
+        // Validate product ID
+        if (!Number.isInteger(productId) || productId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid product ID.'
+            });
+        }
+
+        // Check whether the product belongs to this business
+        const [products] = await db.execute(
+            `SELECT product_id, product_name
+             FROM products
+             WHERE product_id = ? AND business_id = ?`,
+            [productId, businessId]
+        );
+
+        if (products.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Product not found.'
+            });
+        }
+
+        // Retrieve stock movement history
+        const [movements] = await db.execute(
+            `SELECT
+                sm.movement_id,
+                sm.movement_type,
+                sm.quantity_change,
+                sm.notes,
+                sm.movement_date,
+                u.full_name AS recorded_by
+             FROM stock_movements sm
+             INNER JOIN users u
+                ON sm.user_id = u.user_id
+             WHERE sm.product_id = ?
+             AND sm.business_id = ?
+             ORDER BY sm.movement_date DESC`,
+            [productId, businessId]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Stock history retrieved successfully.',
+            product: products[0],
+            total_movements: movements.length,
+            movements
+        });
+
+    } catch (error) {
+        console.error('Stock history error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve stock history.'
+        });
+    }
+};
