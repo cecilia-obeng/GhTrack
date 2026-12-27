@@ -2,7 +2,8 @@ import express from 'express';
 import { 
     createProduct,
     getProducts,
-    updateProduct
+    updateProduct,
+    deleteProduct
  
 }from '../controllers/productController.js';
 import protect from '../middleware/authMiddleware.js';
@@ -15,5 +16,7 @@ router.post('/', protect, createProduct);
 router.get('/', protect, getProducts);
 //Update a product
 router.put('/:id', protect, updateProduct);
+// Delete a product
+router.delete('/:id', protect, deleteProduct);
 
 export default router;

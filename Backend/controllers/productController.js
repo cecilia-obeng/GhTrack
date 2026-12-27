@@ -293,3 +293,82 @@ export const updateProduct = async (req, res) => {
         });
     }
 };
+// Delete an existing product
+export const deleteProduct = async (req, res) => {
+    try {
+        const productId = Number(req.params.id);
+        const businessId = req.user.business_id;
+
+        // Validate product ID
+        if (!Number.isInteger(productId) || productId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid product ID.'
+            });
+        }
+
+        // Check whether the product exists
+        const [products] = await db.execute(
+            `SELECT product_id FROM products
+             WHERE product_id = ? AND business_id = ?`,
+            [productId, businessId]
+        );
+
+        if (products.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Product not found.'
+            });
+        }
+
+        // Check whether the product has sales history
+        const [sales] = await db.execute(
+            `SELECT sale_item_id FROM sale_items
+             WHERE product_id = ? AND business_id = ?
+             LIMIT 1`,
+            [productId, businessId]
+        );
+
+        if (sales.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: 'This product cannot be deleted because it has sales history.'
+            });
+        }
+
+        // Check whether the product has stock movement history
+        const [movements] = await db.execute(
+            `SELECT movement_id FROM stock_movements
+             WHERE product_id = ? AND business_id = ?
+             LIMIT 1`,
+            [productId, businessId]
+        );
+
+        if (movements.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: 'This product cannot be deleted because it has stock movement history.'
+            });
+        }
+
+        // Delete the product
+        await db.execute(
+            `DELETE FROM products
+             WHERE product_id = ? AND business_id = ?`,
+            [productId, businessId]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Product deleted successfully.'
+        });
+
+    } catch (error) {
+        console.error('Product deletion error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to delete product.'
+        });
+    }
+};
