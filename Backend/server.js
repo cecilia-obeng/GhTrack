@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import db from './config/db.js';
 import businessRoutes from './routes/businessRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
 
 dotenv.config();
 
@@ -18,6 +19,8 @@ app.use('/api/businesses', businessRoutes);
 
 // Authentication routes
 app.use('/api/auth', authRoutes);
+// Category routes
+app.use('/api/categories', categoryRoutes);
 
 // Welcome route
 app.get('/', (req, res) => {
