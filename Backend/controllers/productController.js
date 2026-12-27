@@ -163,3 +163,133 @@ export const getProducts = async (req, res) => {
         });
     }
 };
+// Update an existing product
+export const updateProduct = async (req, res) => {
+    try {
+        const productId = Number(req.params.id);
+        const businessId = req.user.business_id;
+
+        const {
+            product_name,
+            category_id,
+            description,
+            cost_price,
+            selling_price,
+            low_stock_threshold
+        } = req.body;
+
+        // Validate product ID
+        if (!Number.isInteger(productId) || productId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid product ID.'
+            });
+        }
+
+        // Check whether the product exists
+        const [products] = await db.execute(
+            `SELECT product_id FROM products
+             WHERE product_id = ? AND business_id = ?`,
+            [productId, businessId]
+        );
+
+        if (products.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Product not found.'
+            });
+        }
+
+        // Validate required fields
+        if (
+            !product_name ||
+            !product_name.trim() ||
+            cost_price === undefined ||
+            selling_price === undefined
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Product name, cost price and selling price are required.'
+            });
+        }
+
+        // Validate prices
+        if (
+            !Number.isFinite(Number(cost_price)) ||
+            !Number.isFinite(Number(selling_price)) ||
+            Number(cost_price) < 0 ||
+            Number(selling_price) <= 0
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Enter valid product prices.'
+            });
+        }
+
+        // Validate low-stock threshold
+        if (
+            low_stock_threshold !== undefined &&
+            (!Number.isInteger(Number(low_stock_threshold)) ||
+             Number(low_stock_threshold) < 0)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Low-stock threshold must be a non-negative whole number.'
+            });
+        }
+
+        // Check whether the category belongs to this business
+        if (category_id !== undefined && category_id !== null) {
+            const [categories] = await db.execute(
+                `SELECT category_id FROM categories
+                 WHERE category_id = ? AND business_id = ?`,
+                [category_id, businessId]
+            );
+
+            if (categories.length === 0) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Invalid category selected.'
+                });
+            }
+        }
+
+        // Update product details
+        await db.execute(
+            `UPDATE products
+             SET product_name = ?,
+                 category_id = ?,
+                 description = ?,
+                 cost_price = ?,
+                 selling_price = ?,
+                 low_stock_threshold = ?
+             WHERE product_id = ? AND business_id = ?`,
+            [
+                product_name.trim(),
+                category_id || null,
+                description || null,
+                Number(cost_price),
+                Number(selling_price),
+                low_stock_threshold === undefined
+                    ? 5
+                    : Number(low_stock_threshold),
+                productId,
+                businessId
+            ]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Product updated successfully.',
+            product_id: productId
+        });
+
+    } catch (error) {
+        console.error('Product update error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to update product.'
+        });
+    }
+};
