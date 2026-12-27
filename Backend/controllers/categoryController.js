@@ -77,3 +77,76 @@ export const getCategories = async (req, res) => {
         });
     }
 };
+// Update an existing category
+export const updateCategory = async (req, res) => {
+    try {
+        const categoryId = Number(req.params.id);
+        const businessId = req.user.business_id;
+        const { category_name } = req.body;
+
+        // Validate category ID
+        if (!Number.isInteger(categoryId) || categoryId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid category ID.'
+            });
+        }
+
+        // Validate category name
+        if (!category_name || !category_name.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: 'Category name is required.'
+            });
+        }
+
+        const newName = category_name.trim();
+
+        // Check whether the category name already exists
+        const [existingCategory] = await db.execute(
+            `SELECT category_id FROM categories
+             WHERE business_id = ?
+             AND category_name = ?
+             AND category_id != ?`,
+            [businessId, newName, categoryId]
+        );
+
+        if (existingCategory.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: 'This category name already exists.'
+            });
+        }
+
+        // Update the category
+        const [result] = await db.execute(
+            `UPDATE categories
+             SET category_name = ?
+             WHERE category_id = ?
+             AND business_id = ?`,
+            [newName, categoryId, businessId]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Category not found.'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: 'Category updated successfully.',
+            category_id: categoryId,
+            category_name: newName
+        });
+
+    } catch (error) {
+        console.error('Category update error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to update category.'
+        });
+    }
+};
