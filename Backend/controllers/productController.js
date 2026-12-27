@@ -372,3 +372,134 @@ export const deleteProduct = async (req, res) => {
         });
     }
 };
+// Manage product stock
+export const manageStock = async (req, res) => {
+    const connection = await db.getConnection();
+
+    try {
+        const productId = Number(req.params.id);
+        const businessId = req.user.business_id;
+        const userId = req.user.user_id;
+
+        const { movement_type, quantity_change, notes } = req.body;
+
+        // Validate product ID
+        if (!Number.isInteger(productId) || productId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid product ID.'
+            });
+        }
+
+        // Validate movement type
+        const allowedTypes = ['purchase', 'adjustment', 'return'];
+
+        if (!allowedTypes.includes(movement_type)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid stock movement type.'
+            });
+        }
+
+        // Validate quantity change
+        if (
+            !Number.isInteger(quantity_change) ||
+            quantity_change === 0
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Quantity change must be a non-zero whole number.'
+            });
+        }
+
+        // Purchases and returns must increase stock
+        if (
+            ['purchase', 'return'].includes(movement_type) &&
+            quantity_change < 0
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Purchases and returns must increase stock.'
+            });
+        }
+
+        await connection.beginTransaction();
+
+        // Find product and lock its record during the transaction
+        const [products] = await connection.execute(
+            `SELECT quantity FROM products
+             WHERE product_id = ? AND business_id = ?
+             FOR UPDATE`,
+            [productId, businessId]
+        );
+
+        if (products.length === 0) {
+            await connection.rollback();
+
+            return res.status(404).json({
+                success: false,
+                message: 'Product not found.'
+            });
+        }
+
+        const currentQuantity = products[0].quantity;
+        const newQuantity = currentQuantity + quantity_change;
+
+        // Prevent negative stock
+        if (newQuantity < 0) {
+            await connection.rollback();
+
+            return res.status(400).json({
+                success: false,
+                message: 'Insufficient stock. Stock quantity cannot be negative.'
+            });
+        }
+
+        // Update product quantity
+        await connection.execute(
+            `UPDATE products
+             SET quantity = ?
+             WHERE product_id = ? AND business_id = ?`,
+            [newQuantity, productId, businessId]
+        );
+
+        // Record stock movement
+        await connection.execute(
+            `INSERT INTO stock_movements
+             (business_id, product_id, user_id, movement_type,
+              quantity_change, notes)
+             VALUES (?, ?, ?, ?, ?, ?)`,
+            [
+                businessId,
+                productId,
+                userId,
+                movement_type,
+                quantity_change,
+                notes || null
+            ]
+        );
+
+        await connection.commit();
+
+        return res.status(200).json({
+            success: true,
+            message: 'Stock updated successfully.',
+            previous_quantity: currentQuantity,
+            quantity_change,
+            new_quantity: newQuantity
+        });
+
+    } catch (error) {
+        await connection.rollback();
+
+        console.error('Stock management error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to update stock.'
+        });
+
+    } finally {
+        connection.release();
+    }
+};

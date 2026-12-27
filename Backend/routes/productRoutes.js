@@ -3,7 +3,8 @@ import {
     createProduct,
     getProducts,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    manageStock
  
 }from '../controllers/productController.js';
 import protect from '../middleware/authMiddleware.js';
@@ -18,5 +19,6 @@ router.get('/', protect, getProducts);
 router.put('/:id', protect, updateProduct);
 // Delete a product
 router.delete('/:id', protect, deleteProduct);
-
+// Manage product stock
+router.post('/:id/stock', protect, manageStock);
 export default router;
