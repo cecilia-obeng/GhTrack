@@ -3,6 +3,7 @@ import {
     createCategory,
     getCategories,
     updateCategory,
+    deleteCategory,
 } from '../controllers/categoryController.js';
 import protect from '../middleware/authMiddleware.js';
 
@@ -14,4 +15,6 @@ router.post('/', protect, createCategory);
 router.get('/', protect, getCategories);
 // Update a category
 router.put('/:id', protect, updateCategory);
+//Delete a category
+router.delete('/:id', protect, deleteCategory);
 export default router;

@@ -150,3 +150,67 @@ export const updateCategory = async (req, res) => {
         });
     }
 };
+// Delete an existing category
+export const deleteCategory = async (req, res) => {
+    try {
+        const categoryId = Number(req.params.id);
+        const businessId = req.user.business_id;
+
+        // Validate category ID
+        if (!Number.isInteger(categoryId) || categoryId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid category ID.'
+            });
+        }
+
+        // Check whether the category exists
+        const [categories] = await db.execute(
+            `SELECT category_id FROM categories
+             WHERE category_id = ? AND business_id = ?`,
+            [categoryId, businessId]
+        );
+
+        if (categories.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Category not found.'
+            });
+        }
+
+        // Check whether products use this category
+        const [products] = await db.execute(
+            `SELECT product_id FROM products
+             WHERE category_id = ? AND business_id = ?
+             LIMIT 1`,
+            [categoryId, businessId]
+        );
+
+        if (products.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: 'Cannot delete this category because it contains products.'
+            });
+        }
+
+        // Delete the category
+        await db.execute(
+            `DELETE FROM categories
+             WHERE category_id = ? AND business_id = ?`,
+            [categoryId, businessId]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Category deleted successfully.'
+        });
+
+    } catch (error) {
+        console.error('Category deletion error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to delete category.'
+        });
+    }
+};
