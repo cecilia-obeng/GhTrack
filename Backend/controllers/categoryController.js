@@ -48,3 +48,32 @@ export const createCategory = async (req, res) => {
         });
     }
 };
+// Get all categories belonging to a business
+export const getCategories = async (req, res) => {
+    try {
+        const businessId = req.user.business_id;
+
+        const [categories] = await db.execute(
+            `SELECT category_id, category_name
+             FROM categories
+             WHERE business_id = ?
+             ORDER BY category_name ASC`,
+            [businessId]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Categories retrieved successfully.',
+            total: categories.length,
+            categories
+        });
+
+    } catch (error) {
+        console.error('Category retrieval error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve categories.'
+        });
+    }
+};
