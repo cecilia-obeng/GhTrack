@@ -14,6 +14,7 @@ export const createProduct = async (req, res) => {
         } = req.body;
 
         const businessId = req.user.business_id;
+        
 
         // Validate required fields
         if (
@@ -117,6 +118,48 @@ export const createProduct = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: 'Unable to create product.'
+        });
+    }
+};
+// Get all products belonging to a business
+export const getProducts = async (req, res) => {
+    try {
+        const businessId = req.user.business_id;
+
+        const [products] = await db.execute(
+            `SELECT
+                p.product_id,
+                p.product_name,
+                p.description,
+                p.cost_price,
+                p.selling_price,
+                p.quantity,
+                p.low_stock_threshold,
+                p.category_id,
+                c.category_name,
+                p.created_at
+             FROM products p
+             LEFT JOIN categories c
+                ON p.category_id = c.category_id
+                AND p.business_id = c.business_id
+             WHERE p.business_id = ?
+             ORDER BY p.created_at DESC`,
+            [businessId]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Products retrieved successfully.',
+            total: products.length,
+            products
+        });
+
+    } catch (error) {
+        console.error('Product retrieval error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve products.'
         });
     }
 };
