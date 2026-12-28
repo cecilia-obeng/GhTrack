@@ -2,6 +2,8 @@ import db from '../config/db.js';
 
 // Create a new product
 export const createProduct = async (req, res) => {
+
+    const connection = await db.getConnection();
     try {
         const {
             product_name,
@@ -14,7 +16,9 @@ export const createProduct = async (req, res) => {
         } = req.body;
 
         const businessId = req.user.business_id;
+        
         const userId = req.user.user_id;
+        
         
 
         // Validate required fields
@@ -82,7 +86,8 @@ export const createProduct = async (req, res) => {
         }
 
         // Insert product into database
-        const [result] = await db.execute(
+        await connection.beginTransaction();
+        const [result] = await connection.execute(
             `INSERT INTO products
             (
                 business_id,
@@ -108,7 +113,7 @@ export const createProduct = async (req, res) => {
         );
                 // Record opening stock
         if (productQuantity > 0) {
-            await db.execute(
+            await connection.execute(
                 `INSERT INTO stock_movements
                 (business_id, product_id, user_id, movement_type, quantity_change, notes)
                 VALUES (?, ?, ?, ?, ?, ?)`,
@@ -122,6 +127,7 @@ export const createProduct = async (req, res) => {
                 ]
             );
         }
+        await connection.commit();
 
         return res.status(201).json({
             success: true,
@@ -130,12 +136,17 @@ export const createProduct = async (req, res) => {
         });
 
     } catch (error) {
+                await connection.rollback();
         console.error('Product creation error:', error.message);
 
         return res.status(500).json({
             success: false,
             message: 'Unable to create product.'
         });
+    }
+
+    finally {
+        connection.release();
     }
 };
 // Get all products belonging to a business
