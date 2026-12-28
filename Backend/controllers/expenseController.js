@@ -69,3 +69,39 @@ export const createExpense = async (req, res) => {
         });
     }
 };
+export const getExpenses = async (req, res) => {
+    const businessId = req.user.business_id;
+
+    try {
+        const [expenses] = await db.query(
+            `SELECT
+                e.expense_id,
+                e.expense_name,
+                e.description,
+                e.amount,
+                e.expense_date,
+                e.created_at,
+                u.full_name AS recorded_by
+             FROM expenses e
+             JOIN users u ON e.user_id = u.user_id
+             WHERE e.business_id = ?
+             ORDER BY e.expense_date DESC, e.created_at DESC`,
+            [businessId]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Expense history retrieved successfully.',
+            total: expenses.length,
+            expenses
+        });
+
+    } catch (error) {
+        console.error('Expense history error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve expense history.'
+        });
+    }
+};
