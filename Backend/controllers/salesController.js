@@ -167,3 +167,66 @@ export const createSale = async (req, res) => {
         connection.release();
     }
 };
+export const getSales = async (req, res) => {
+    const businessId = req.user.business_id;
+
+    try {
+        // Retrieve sales belonging to the logged-in business
+        const [sales] = await db.query(
+            `SELECT
+                s.sale_id,
+                s.total_amount,
+                s.payment_method,
+                s.sale_date,
+                u.full_name AS recorded_by
+             FROM sales s
+             JOIN users u ON s.user_id = u.user_id
+             WHERE s.business_id = ?
+             ORDER BY s.sale_date DESC`,
+            [businessId]
+        );
+
+        // Retrieve items belonging to these sales
+        if (sales.length > 0) {
+            const saleIds = sales.map(sale => sale.sale_id);
+            const placeholders = saleIds.map(() => '?').join(',');
+
+            const [items] = await db.query(
+                `SELECT
+                    si.sale_id,
+                    si.product_id,
+                    p.product_name,
+                    si.quantity,
+                    si.unit_price,
+                    si.unit_cost
+                 FROM sale_items si
+                 JOIN products p ON si.product_id = p.product_id
+                 WHERE si.business_id = ?
+                 AND si.sale_id IN (${placeholders})`,
+                [businessId, ...saleIds]
+            );
+
+            // Attach items to their respective sales
+            sales.forEach(sale => {
+                sale.items = items.filter(
+                    item => item.sale_id === sale.sale_id
+                );
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: 'Sales history retrieved successfully.',
+            total: sales.length,
+            sales
+        });
+
+    } catch (error) {
+        console.error('Sales history error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve sales history.'
+        });
+    }
+};
