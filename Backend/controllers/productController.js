@@ -14,6 +14,7 @@ export const createProduct = async (req, res) => {
         } = req.body;
 
         const businessId = req.user.business_id;
+        const userId = req.user.user_id;
         
 
         // Validate required fields
@@ -105,6 +106,22 @@ export const createProduct = async (req, res) => {
                 stockThreshold
             ]
         );
+                // Record opening stock
+        if (productQuantity > 0) {
+            await db.execute(
+                `INSERT INTO stock_movements
+                (business_id, product_id, user_id, movement_type, quantity_change, notes)
+                VALUES (?, ?, ?, ?, ?, ?)`,
+                [
+                    businessId,
+                    result.insertId,
+                    userId,
+                    'adjustment',
+                    productQuantity,
+                    'Opening stock - initial product quantity.'
+                ]
+            );
+        }
 
         return res.status(201).json({
             success: true,
