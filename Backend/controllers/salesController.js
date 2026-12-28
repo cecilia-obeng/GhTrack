@@ -1,0 +1,169 @@
+import db from '../config/db.js';
+
+export const createSale = async (req, res) => {
+    const businessId = req.user.business_id;
+    const userId = req.user.user_id;
+
+    const { items, payment_method } = req.body;
+
+    // Validate sale details
+    if (!Array.isArray(items) || items.length === 0) {
+        return res.status(400).json({
+            success: false,
+            message: 'At least one product is required for a sale.'
+        });
+    }
+
+    if (!payment_method || typeof payment_method !== 'string') {
+        return res.status(400).json({
+            success: false,
+            message: 'A valid payment method is required.'
+        });
+    }
+
+    // Validate product IDs and quantities
+    for (const item of items) {
+        if (
+            !Number.isInteger(Number(item.product_id)) ||
+            Number(item.product_id) <= 0 ||
+            !Number.isInteger(Number(item.quantity)) ||
+            Number(item.quantity) <= 0
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Each product must have a valid ID and positive whole-number quantity.'
+            });
+        }
+    }
+
+    // Combine duplicate products in the same sale
+    const productQuantities = new Map();
+
+    for (const item of items) {
+        const productId = Number(item.product_id);
+        const quantity = Number(item.quantity);
+
+        productQuantities.set(
+            productId,
+            (productQuantities.get(productId) || 0) + quantity
+        );
+    }
+
+    const connection = await db.getConnection();
+
+    try {
+        await connection.beginTransaction();
+
+        let totalAmount = 0;
+        const saleItems = [];
+
+        // Check products and calculate the sale total
+        for (const [productId, quantity] of productQuantities) {
+            const [products] = await connection.query(
+                `SELECT product_id, product_name, quantity,
+                        cost_price, selling_price
+                 FROM products
+                 WHERE product_id = ? AND business_id = ?
+                 FOR UPDATE`,
+                [productId, businessId]
+            );
+
+            if (products.length === 0) {
+                throw new Error(`Product with ID ${productId} was not found.`);
+            }
+
+            const product = products[0];
+
+            if (product.quantity < quantity) {
+                throw new Error(
+                    `Insufficient stock for ${product.product_name}. Available stock: ${product.quantity}.`
+                );
+            }
+
+            const unitPrice = Number(product.selling_price);
+            const unitCost = Number(product.cost_price);
+
+            totalAmount += unitPrice * quantity;
+
+            saleItems.push({
+                product_id: productId,
+                quantity,
+                unit_price: unitPrice,
+                unit_cost: unitCost,
+                product_name: product.product_name
+            });
+        }
+
+        // Create the sale record
+        const [saleResult] = await connection.query(
+            `INSERT INTO sales
+             (business_id, user_id, total_amount, payment_method)
+             VALUES (?, ?, ?, ?)`,
+            [businessId, userId, totalAmount, payment_method.trim()]
+        );
+
+        const saleId = saleResult.insertId;
+
+        // Save sale items, reduce stock and record stock movements
+        for (const item of saleItems) {
+            await connection.query(
+                `INSERT INTO sale_items
+                 (business_id, sale_id, product_id, quantity, unit_price, unit_cost)
+                 VALUES (?, ?, ?, ?, ?, ?)`,
+                [
+                    businessId,
+                    saleId,
+                    item.product_id,
+                    item.quantity,
+                    item.unit_price,
+                    item.unit_cost
+                ]
+            );
+
+            await connection.query(
+                `UPDATE products
+                 SET quantity = quantity - ?
+                 WHERE product_id = ? AND business_id = ?`,
+                [item.quantity, item.product_id, businessId]
+            );
+
+            await connection.query(
+                `INSERT INTO stock_movements
+                 (business_id, product_id, user_id, movement_type,
+                  quantity_change, notes)
+                 VALUES (?, ?, ?, 'sale', ?, ?)`,
+                [
+                    businessId,
+                    item.product_id,
+                    userId,
+                    -item.quantity,
+                    `Stock reduced from sale #${saleId}`
+                ]
+            );
+        }
+
+        await connection.commit();
+
+        return res.status(201).json({
+            success: true,
+            message: 'Sale recorded successfully.',
+            sale: {
+                sale_id: saleId,
+                total_amount: totalAmount,
+                payment_method,
+                items: saleItems
+            }
+        });
+
+    } catch (error) {
+        await connection.rollback();
+
+        return res.status(400).json({
+            success: false,
+            message: error.message || 'Unable to record sale.'
+        });
+
+    } finally {
+        connection.release();
+    }
+};

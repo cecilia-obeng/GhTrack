@@ -6,6 +6,7 @@ import businessRoutes from './routes/businessRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js';
 import productRoutes from './routes/productRoutes.js';
+import salesRoutes from './routes/salesRoutes.js';
 
 dotenv.config();
 
@@ -24,6 +25,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
 //Product routes
 app.use('/api/products', productRoutes);
+// Sales routes
+app.use('/api/sales', salesRoutes);
 
 // Welcome route
 app.get('/', (req, res) => {
