@@ -40,6 +40,18 @@ export const registerBusiness = async (req, res) => {
                 message: 'A business with this email already exists.'
             });
         }
+        // Check whether the email already belongs to a user
+const [existingUser] = await db.execute(
+    'SELECT user_id FROM users WHERE email = ?',
+    [email]
+);
+
+if (existingUser.length > 0) {
+    return res.status(409).json({
+        success: false,
+        message: 'An account with this email already exists.'
+    });
+}
 
         // Hash the password
         const hashedPassword = await bcrypt.hash(password, 12);
@@ -92,6 +104,14 @@ export const registerBusiness = async (req, res) => {
 
     } catch (error) {
         console.error('Registration error:', error.message);
+        
+         // Handle duplicate email errors from the database
+    if (error.code === 'ER_DUP_ENTRY') {
+        return res.status(409).json({
+            success: false,
+            message: 'An account with this email already exists.'
+        });
+    }
 
         return res.status(500).json({
             success: false,
