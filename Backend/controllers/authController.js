@@ -13,7 +13,6 @@ export const loginUser = async (req, res) => {
                 message: 'Email and password are required.'
             });
         }
-
         // Find the registered user
         const [users] = await db.execute(
             `SELECT user_id, business_id, full_name, email, password, role
@@ -77,3 +76,41 @@ export const loginUser = async (req, res) => {
         });
     }
 };
+
+// Get current authenticated user's information
+export const getCurrentUser = async (req, res) => {
+    try {
+
+        const [businesses] = await db.query(
+            'SELECT business_name FROM businesses WHERE business_id = ?',
+            [req.user.business_id]
+        );
+
+        if (businesses.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Business not found.'
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: 'Authenticated user retrieved successfully.',
+            user: {
+                ...req.user,
+                business_name: businesses[0].business_name
+            }
+        });
+
+    } catch (error) {
+
+        console.error('Get current user error:', error);
+
+        res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve user information.'
+        });
+
+    }
+};
+

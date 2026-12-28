@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhTrack | Products</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>GhTrack</h2>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="products.html" class="active">Products</a>
+                <a href="#">Categories</a>
+                <a href="#">Stock Management</a>
+                <a href="#">Sales</a>
+                <a href="#">Expenses</a>
+                <a href="#">Reports</a>
+                <a href="#">Settings</a>
+            </nav>
+
+            <button id="logoutButton">Logout</button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Products</h1>
+                    <p>Manage your business products and inventory.</p>
+                </div>
+
+                <button id="addProductButton">+ Add Product</button>
+            </header>
+
+            <!-- Products Table -->
+            <section class="dashboard-message">
+
+                <h2>Product Inventory</h2>
+
+                <table id="productsTable">
+
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Cost Price</th>
+                            <th>Selling Price</th>
+                            <th>Quantity</th>
+                            <th>Stock Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productsTableBody">
+                        <!-- Products will load here -->
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/products.js"></script>
+
+</body>
+</html>

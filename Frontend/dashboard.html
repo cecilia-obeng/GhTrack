@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhTrack | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>GhTrack</h2>
+
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="#">Products</a>
+                <a href="#">Categories</a>
+                <a href="#">Stock Management</a>
+                <a href="#">Sales</a>
+                <a href="#">Expenses</a>
+                <a href="#">Reports</a>
+                <a href="#">Settings</a>
+            </nav>
+
+            <button id="logoutButton">Logout</button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p id="businessWelcome">Welcome back to GhTrack!</p>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <article class="summary-card">
+                    <h3>Total Revenue</h3>
+                    <p id="totalRevenue">GH₵ 0.00</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Gross Profit</h3>
+                    <p id="grossProfit">GH₵ 0.00</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Net Profit</h3>
+                    <p id="netProfit">GH₵ 0.00</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Total Expenses</h3>
+                    <p id="totalExpenses">GH₵ 0.00</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Total Products</h3>
+                    <p id="totalProducts">0</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Low Stock Products</h3>
+                    <p id="lowStockProducts">0</p>
+                </article>
+
+            </section>
+
+            <!-- Dashboard Message -->
+            <section class="dashboard-message">
+                <h2>Business Overview</h2>
+                <p>Your business performance will appear here.</p>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

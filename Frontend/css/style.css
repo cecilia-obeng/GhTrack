@@ -1,0 +1,415 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #f4f6fb;
+}
+
+/* Main Login Container */
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Brand Section */
+.login-brand {
+    width: 50%;
+    background-color: #14213d;
+    color: white;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-brand h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.login-brand h2 {
+    font-size: 32px;
+    margin-top: 70px;
+    margin-bottom: 20px;
+}
+
+.login-brand p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #dbe4f0;
+}
+
+/* Login Form Section */
+.login-form-section {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+#loginForm {
+    width: 100%;
+    max-width: 420px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+#loginForm h2 {
+    font-size: 28px;
+    color: #14213d;
+    margin-bottom: 10px;
+}
+
+#loginForm p {
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* Input Labels */
+#loginForm label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+#loginForm input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+#loginForm input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Login Button */
+#loginForm button {
+    width: 100%;
+    padding: 14px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#loginForm button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Registration Link */
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-brand,
+    .login-form-section {
+        width: 100%;
+    }
+
+    .login-brand {
+        padding: 40px 25px;
+    }
+
+    .login-brand h2 {
+        margin-top: 30px;
+        font-size: 25px;
+    }
+
+    .login-form-section {
+        padding: 30px 20px;
+    }
+
+}
+
+
+/* DASHBOARD STYLING */
+
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f4f6fb;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background-color: #14213d;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 28px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    color: #dbe4f0;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Logout Button */
+
+#logoutButton {
+    margin-top: auto;
+    padding: 13px;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#logoutButton:hover {
+    background-color: #b91c1c;
+}
+
+/* Main Dashboard Area */
+
+.dashboard-main {
+    flex: 1;
+    padding: 40px;
+    overflow-x: hidden;
+}
+
+/* Dashboard Header */
+
+.dashboard-header {
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    font-size: 30px;
+    color: #14213d;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+}
+
+/* Summary Cards */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.summary-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #2563eb;
+}
+
+.summary-card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.summary-card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #14213d;
+}
+
+/* Business Overview */
+
+.dashboard-message {
+    margin-top: 35px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-message h2 {
+    color: #14213d;
+    margin-bottom: 12px;
+}
+
+.dashboard-message p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Responsive Dashboard */
+
+@media (max-width: 900px) {
+
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #logoutButton {
+        margin-top: 20px;
+    }
+
+    .dashboard-main {
+        padding: 25px 15px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* PRODUCTS PAGE STYLING */
+
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+#addProductButton {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#addProductButton:hover {
+    background-color: #1d4ed8;
+}
+
+/* Products Table */
+
+#productsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: white;
+}
+
+#productsTable th,
+#productsTable td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+#productsTable th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+#productsTable td {
+    color: #334155;
+}
+
+#productsTable tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Responsive Products Table */
+
+@media (max-width: 900px) {
+    .dashboard-message {
+        overflow-x: auto;
+    }
+
+    #productsTable {
+        min-width: 850px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
