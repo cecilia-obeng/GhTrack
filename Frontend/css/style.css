@@ -413,3 +413,65 @@ body {
         flex-direction: column;
     }
 }
+
+
+/* ADD PRODUCT FORM */
+
+
+#addProductSection {
+    margin-bottom: 25px;
+}
+
+#addProductForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+}
+
+#addProductForm label {
+    font-weight: 600;
+    color: #334155;
+}
+
+#addProductForm input,
+#addProductForm select,
+#addProductForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#addProductForm textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#addProductForm input:focus,
+#addProductForm select:focus,
+#addProductForm textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+#addProductForm button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#addProductForm button[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+#cancelProductButton {
+    background-color: #e2e8f0;
+    color: #334155;
+}
