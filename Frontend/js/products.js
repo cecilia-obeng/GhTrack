@@ -1,5 +1,7 @@
 // Get the saved authentication token
 const token = localStorage.getItem('ghtrackToken');
+// Track the product currently being edited
+let editingProductId = null;
 
 // Redirect users who are not logged in
 if (!token) {
@@ -52,7 +54,11 @@ async function loadProducts() {
                 <td>GH₵ ${Number(product.selling_price).toFixed(2)}</td>
                 <td>${product.quantity}</td>
                 <td>${stockStatus}</td>
-                <td>Actions coming soon</td>
+                <td>
+    <button class="editProductButton" data-id="${product.product_id}">
+        Edit
+    </button>
+</td>
             `;
 
             productsTableBody.appendChild(row);
@@ -159,14 +165,19 @@ document.getElementById('addProductForm').addEventListener('submit', async funct
 
     try {
 
-        const response = await fetch('http://localhost:5000/api/products', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify(productData)
-        });
+        const response = await fetch(
+    editingProductId
+        ? `http://localhost:5000/api/products/${editingProductId}`
+        : 'http://localhost:5000/api/products',
+    {
+        method: editingProductId ? 'PUT' : 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(productData)
+    }
+);
 
         const data = await response.json();
 
@@ -180,7 +191,14 @@ document.getElementById('addProductForm').addEventListener('submit', async funct
             throw new Error(data.message || 'Unable to create product.');
         }
 
-        alert('Product added successfully!');
+        alert(
+    editingProductId
+        ? 'Product updated successfully!'
+        : 'Product added successfully!'
+);
+
+// Reset editing mode
+editingProductId = null;
 
         document.getElementById('addProductForm').reset();
 
@@ -191,6 +209,61 @@ document.getElementById('addProductForm').addEventListener('submit', async funct
     } catch (error) {
 
         console.error('Product creation error:', error);
+        alert(error.message);
+
+    }
+
+});
+
+// Handle Edit button clicks
+document.getElementById('productsTableBody').addEventListener('click', async function (event) {
+
+    const editButton = event.target.closest('.editProductButton');
+
+    if (!editButton) {
+        return;
+    }
+
+    const productId = editButton.dataset.id;
+
+    try {
+
+        const response = await fetch('http://localhost:5000/api/products', {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Unable to retrieve product details.');
+        }
+
+        const product = data.products.find(
+            item => item.product_id == productId
+        );
+
+        if (!product) {
+            throw new Error('Product not found.');
+        }
+        // Store the ID of the product being edited
+editingProductId = product.product_id;
+
+        document.getElementById('productName').value = product.product_name;
+        document.getElementById('productDescription').value = product.description || '';
+        document.getElementById('productCategory').value = product.category_id || '';
+        document.getElementById('costPrice').value = product.cost_price;
+        document.getElementById('sellingPrice').value = product.selling_price;
+        document.getElementById('productQuantity').value = product.quantity;
+        document.getElementById('lowStockThreshold').value = product.low_stock_threshold;
+
+        document.getElementById('addProductSection').style.display = 'block';
+
+    } catch (error) {
+
+        console.error('Edit product error:', error);
         alert(error.message);
 
     }
