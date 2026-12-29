@@ -58,6 +58,10 @@ async function loadProducts() {
     <button class="editProductButton" data-id="${product.product_id}">
         Edit
     </button>
+
+    <button class="deleteProductButton" data-id="${product.product_id}">
+        Delete
+    </button>
 </td>
             `;
 
@@ -264,6 +268,59 @@ editingProductId = product.product_id;
     } catch (error) {
 
         console.error('Edit product error:', error);
+        alert(error.message);
+
+    }
+
+});
+// Handle Delete button clicks
+document.getElementById('productsTableBody').addEventListener('click', async function (event) {
+
+    const deleteButton = event.target.closest('.deleteProductButton');
+
+    if (!deleteButton) {
+        return;
+    }
+
+    const productId = deleteButton.dataset.id;
+
+    // Ask for confirmation before deleting
+    const confirmDelete = confirm(
+        'Are you sure you want to delete this product?'
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`http://localhost:5000/api/products/${productId}`, {
+            method: 'DELETE',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            localStorage.removeItem('ghtrackToken');
+            window.location.href = 'index.html';
+            return;
+        }
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Unable to delete product.');
+        }
+
+        alert('Product deleted successfully!');
+
+        loadProducts();
+
+    } catch (error) {
+
+        console.error('Delete product error:', error);
         alert(error.message);
 
     }
