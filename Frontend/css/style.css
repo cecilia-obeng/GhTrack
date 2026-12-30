@@ -475,3 +475,265 @@ body {
     background-color: #e2e8f0;
     color: #334155;
 }
+
+/* CATEGORIES PAGE STYLING */
+
+
+#categoriesTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: white;
+}
+
+#categoriesTable th,
+#categoriesTable td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+#categoriesTable th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+#categoriesTable td {
+    color: #334155;
+}
+
+#categoriesTable tr:hover {
+    background-color: #f8fafc;
+}
+
+@media (max-width: 900px) {
+    #categoriesTable {
+        min-width: 500px;
+    }
+
+    .dashboard-message {
+        overflow-x: auto;
+    }
+}
+
+/* STOCK MANAGEMENT PAGE */
+
+
+#stockTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: white;
+}
+
+#stockTable th,
+#stockTable td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+#stockTable th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+#stockTable td {
+    color: #334155;
+}
+
+#stockTable tr:hover {
+    background-color: #f8fafc;
+}
+
+@media (max-width: 900px) {
+    #stockTable {
+        min-width: 700px;
+    }
+
+    .dashboard-message {
+        overflow-x: auto;
+    }
+}
+
+/* CATEGORY FORM STYLING */
+
+
+#addCategorySection {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 25px 0;
+    max-width: 600px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+#addCategorySection h2 {
+    color: #14213d;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+#addCategoryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#addCategoryForm label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#addCategoryForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#addCategoryForm input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#addCategoryForm button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#addCategoryForm button[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+#addCategoryForm button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+#cancelCategoryButton {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+#cancelCategoryButton:hover {
+    background-color: #cbd5e1;
+}
+
+#addCategoryButton {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#addCategoryButton:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* MANAGE STOCK FORM */
+
+
+#manageStockSection {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 25px 0;
+    max-width: 600px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+#manageStockSection h2 {
+    color: #14213d;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+#manageStockForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#manageStockForm label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#manageStockForm input,
+#manageStockForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#manageStockForm input:focus,
+#manageStockForm select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#manageStockForm button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#manageStockForm button[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+#manageStockForm button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+#cancelStockButton {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+#cancelStockButton:hover {
+    background-color: #cbd5e1;
+}
+
+/* Manage Stock Button */
+.manageStockButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.manageStockButton:hover {
+    background-color: #1d4ed8;
+}
