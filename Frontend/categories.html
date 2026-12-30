@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhTrack | Categories</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>GhTrack</h2>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="products.html">Products</a>
+                <a href="categories.html" class="active">Categories</a>
+                <a href="#">Stock Management</a>
+                <a href="#">Sales</a>
+                <a href="#">Expenses</a>
+                <a href="#">Reports</a>
+                <a href="#">Settings</a>
+            </nav>
+
+            <button id="logoutButton">Logout</button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Categories</h1>
+                    <p>Organise your products into categories.</p>
+                </div>
+
+                <button id="addCategoryButton">+ Add Category</button>
+                <section id="addCategorySection" class="form-section" style="display: none;">
+
+    <h2>Add New Category</h2>
+
+    <form id="addCategoryForm">
+
+        <label for="categoryName">Category Name</label>
+        <input
+            type="text"
+            id="categoryName"
+            placeholder="Enter category name"
+            required
+        >
+
+        <p id="categoryFormMessage"></p>
+
+        <button type="submit">Save Category</button>
+        <button type="button" id="cancelCategoryButton">Cancel</button>
+
+    </form>
+
+</section>
+            </header>
+
+            <!-- Categories Table -->
+            <section class="dashboard-message">
+
+                <h2>Product Categories</h2>
+
+                <table id="categoriesTable">
+
+                    <thead>
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="categoriesTableBody">
+                        <!-- Categories will load here -->
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/categories.js"></script>
+
+</body>
+</html>
