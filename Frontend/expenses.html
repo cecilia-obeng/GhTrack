@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses | GhTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>GhTrack</h2>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="products.html">Products</a>
+                <a href="categories.html">Categories</a>
+                <a href="stock.html">Stock Management</a>
+                <a href="sales.html">Sales</a>
+                <a href="expenses.html" class="active">Expenses</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+
+            <button id="logoutButton">Logout</button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Expenses Management</h1>
+                    <p>Record and monitor your business expenses.</p>
+                </div>
+
+                <button id="addExpenseButton">+ Add Expense</button>
+            </header>
+
+            <!-- Add Expense Form -->
+            <section id="addExpenseSection" class="dashboard-message"
+                style="display: none;">
+
+                <h2>Record New Expense</h2>
+
+                <form id="expenseForm">
+
+                    <label for="expenseName">Expense Name</label>
+                    <input type="text" id="expenseName" required>
+
+                    <label for="expenseAmount">Amount (GH₵)</label>
+                    <input type="number" id="expenseAmount"
+                        min="0.01" step="0.01" required>
+
+                    <label for="expenseDate">Expense Date</label>
+                    <input type="date" id="expenseDate">
+
+                    <label for="expenseDescription">Description</label>
+                    <textarea id="expenseDescription"></textarea>
+
+                    <p id="expenseFormMessage"></p>
+
+                    <button type="submit">Save Expense</button>
+
+                    <button type="button" id="cancelExpenseButton">
+                        Cancel
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Expenses History -->
+            <section class="dashboard-message">
+
+                <h2>Expenses History</h2>
+
+                <table id="expensesTable">
+
+                    <thead>
+                        <tr>
+                            <th>Expense ID</th>
+                            <th>Expense Name</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Recorded By</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expensesTableBody"></tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/expenses.js"></script>
+
+</body>
+
+</html>
