@@ -157,7 +157,7 @@ document.getElementById('addProductForm').addEventListener('submit', async funct
 
     event.preventDefault();
 
-    const productData = {
+     const productData= {
         product_name: document.getElementById('productName').value.trim(),
         description: document.getElementById('productDescription').value.trim(),
         category_id: document.getElementById('productCategory').value,
