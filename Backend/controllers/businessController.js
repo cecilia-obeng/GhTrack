@@ -119,3 +119,78 @@ if (existingUser.length > 0) {
         });
     }
 };
+// Update business profile
+export const updateBusinessProfile = async (req, res) => {
+    try {
+        const businessId = req.user.business_id;
+
+        // Only business owners can update business information
+        if (req.user.role !== 'owner') {
+            return res.status(403).json({
+                success: false,
+                message: 'Only business owners can update business information.'
+            });
+        }
+
+        const {
+            business_name,
+            business_type,
+            email,
+            phone,
+            address
+        } = req.body;
+
+        if (!business_name || !email) {
+            return res.status(400).json({
+                success: false,
+                message: 'Business name and email are required.'
+            });
+        }
+
+        // Check whether another business already uses this email
+        const [existingBusiness] = await db.execute(
+            `SELECT business_id
+             FROM businesses
+             WHERE email = ? AND business_id != ?`,
+            [email, businessId]
+        );
+
+        if (existingBusiness.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: 'Another business already uses this email.'
+            });
+        }
+
+        await db.execute(
+            `UPDATE businesses
+             SET business_name = ?,
+                 business_type = ?,
+                 email = ?,
+                 phone = ?,
+                 address = ?
+             WHERE business_id = ?`,
+            [
+                business_name.trim(),
+                business_type || null,
+                email.trim(),
+                phone || null,
+                address || null,
+                businessId
+            ]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: 'Business profile updated successfully.'
+        });
+
+    } catch (error) {
+        console.error('Business profile update error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to update business profile.'
+        });
+    }
+};
