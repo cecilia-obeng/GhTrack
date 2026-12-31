@@ -737,3 +737,544 @@ body {
 .manageStockButton:hover {
     background-color: #1d4ed8;
 }
+/* View History Button */
+.viewHistoryButton {
+    background-color: #0f766e;
+    color: #ffffff;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.viewHistoryButton:hover {
+    background-color: #115e59;
+}
+/* Close History Button */
+#closeHistoryButton {
+    background-color: #e2e8f0;
+    color: #334155;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 15px;
+}
+
+#closeHistoryButton:hover {
+    background-color: #cbd5e1;
+}
+
+/* STOCK MOVEMENT HISTORY TABLE */
+
+#stockHistoryTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+#stockHistoryTable th,
+#stockHistoryTable td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+#stockHistoryTable th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+#stockHistoryTable td {
+    color: #334155;
+}
+
+#stockHistoryTable tr:hover {
+    background-color: #f8fafc;
+}
+
+/* PRODUCT ACTION BUTTONS */
+
+.editProductButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.editProductButton:hover {
+    background-color: #1d4ed8;
+}
+
+.deleteProductButton {
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.deleteProductButton:hover {
+    background-color: #b91c1c;
+}
+/* CATEGORY ACTION BUTTONS */
+
+.editCategoryButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.editCategoryButton:hover {
+    background-color: #1d4ed8;
+}
+
+.deleteCategoryButton {
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.deleteCategoryButton:hover {
+    background-color: #b91c1c;
+}
+/* SALES MANAGEMENT */
+
+/* Record Sale Button */
+#recordSaleButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#recordSaleButton:hover {
+    background-color: #1d4ed8;
+}
+
+/* Record Sale Form */
+#recordSaleSection {
+    margin-bottom: 25px;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#recordSaleForm label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#recordSaleForm input,
+#recordSaleForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+#recordSaleForm input:focus,
+#recordSaleForm select:focus {
+    border-color: #2563eb;
+}
+
+/* Sale Form Buttons */
+#addSaleItemButton,
+#recordSaleForm button[type="submit"] {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#addSaleItemButton:hover,
+#recordSaleForm button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+#cancelSaleButton {
+    background-color: #64748b;
+    color: #ffffff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#cancelSaleButton:hover {
+    background-color: #475569;
+}
+
+/* Sale Items and Sales History Tables */
+#saleItemsTable,
+#salesTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+}
+
+#saleItemsTable th,
+#saleItemsTable td,
+#salesTable th,
+#salesTable td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+#saleItemsTable th,
+#salesTable th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+#saleItemsTable td,
+#salesTable td {
+    color: #334155;
+}
+
+#saleItemsTable tr:hover,
+#salesTable tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Remove Sale Item Button */
+.removeSaleItemButton {
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.removeSaleItemButton:hover {
+    background-color: #b91c1c;
+}
+
+/* Sale Total */
+#saleTotal {
+    margin-top: 20px;
+    color: #2563eb;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Sale Form Message */
+#saleFormMessage {
+    margin-top: 12px;
+    color: #dc2626;
+    font-size: 14px;
+}
+/* SPACING BETWEEN SALE FORM ELEMENTS */
+
+#addSaleItemButton {
+    margin-bottom: 25px;
+}
+
+#recordSaleForm h3 {
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+/* EXPENSES MANAGEMENT */
+
+/* Add Expense Button */
+#addExpenseButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#addExpenseButton:hover {
+    background-color: #1d4ed8;
+}
+
+/* Expense Form */
+#addExpenseSection {
+    margin-bottom: 25px;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#expenseForm label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#expenseForm input,
+#expenseForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+#expenseForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#expenseForm input:focus,
+#expenseForm textarea:focus {
+    border-color: #2563eb;
+}
+
+/* Expense Form Buttons */
+#expenseForm button[type="submit"] {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#expenseForm button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+#cancelExpenseButton {
+    background-color: #64748b;
+    color: #ffffff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#cancelExpenseButton:hover {
+    background-color: #475569;
+}
+
+/* Expenses History Table */
+#expensesTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+}
+
+#expensesTable th,
+#expensesTable td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+#expensesTable th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+#expensesTable td {
+    color: #334155;
+}
+
+#expensesTable tr:hover {
+    background-color: #f8fafc;
+}
+
+#expenseFormMessage {
+    margin-top: 12px;
+    color: #dc2626;
+    font-size: 14px;
+}
+/* REPORTS PAGE */
+
+/* Low Stock Report Section */
+#lowStockTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+#lowStockTable th,
+#lowStockTable td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+#lowStockTable th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+#lowStockTable td {
+    color: #334155;
+}
+
+#lowStockTable tr:hover {
+    background-color: #f8fafc;
+}
+/* SETTINGS PAGE STYLING */
+
+/* Settings Sections */
+#businessProfileForm,
+#accountProfileForm,
+#changePasswordForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 700px;
+    margin-top: 20px;
+}
+
+/* Settings Labels */
+#businessProfileForm label,
+#accountProfileForm label,
+#changePasswordForm label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Settings Input Fields */
+#businessProfileForm input,
+#businessProfileForm textarea,
+#accountProfileForm input,
+#changePasswordForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+/* Business Address */
+#businessProfileForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Input Focus */
+#businessProfileForm input:focus,
+#businessProfileForm textarea:focus,
+#accountProfileForm input:focus,
+#changePasswordForm input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Settings Buttons */
+#businessProfileForm button,
+#accountProfileForm button,
+#changePasswordForm button {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+/* Button Hover */
+#businessProfileForm button:hover,
+#accountProfileForm button:hover,
+#changePasswordForm button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Settings Feedback Messages */
+#businessMessage,
+#accountMessage,
+#passwordMessage {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Responsive Settings */
+@media (max-width: 600px) {
+    #businessProfileForm,
+    #accountProfileForm,
+    #changePasswordForm {
+        max-width: 100%;
+    }
+
+    .dashboard-message {
+        padding: 20px;
+    }
+}
