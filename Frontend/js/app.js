@@ -4,8 +4,10 @@ const loginForm = document.getElementById('loginForm');
 // Get the message area
 const loginMessage = document.getElementById('loginMessage');
 
-// Handle login form submission
-loginForm.addEventListener('submit', async function (event) {
+// Handle login form submission only on the login page
+if (loginForm) {
+    loginForm.addEventListener('submit', async function (event) {
+
 
     // Prevent the page from refreshing
     event.preventDefault();
@@ -61,3 +63,4 @@ setTimeout(function () {
     }
 
 });
+}

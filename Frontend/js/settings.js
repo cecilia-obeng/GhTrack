@@ -45,6 +45,9 @@ async function loadSettings() {
 
         document.getElementById('accountEmail').value =
             user.email || '';
+            // Set username for password manager autocomplete
+document.getElementById('passwordUsername').value =
+    user.email || '';
 
     } catch (error) {
         console.error('Settings loading error:', error.message);

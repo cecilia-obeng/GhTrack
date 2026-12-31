@@ -99,12 +99,29 @@
                 <h2>Change Password</h2>
 
                 <form id="changePasswordForm">
+                    <input
+    type="text"
+    id="passwordUsername"
+    autocomplete="username"
+    hidden
+>
 
                     <label for="currentPassword">Current Password</label>
-                    <input type="password" id="currentPassword" required>
+                    <input
+    type="password"
+    id="currentPassword"
+    autocomplete="current-password"
+    required
+>
 
                     <label for="newPassword">New Password</label>
-                    <input type="password" id="newPassword" minlength="8" required>
+                    <input
+    type="password"
+    id="newPassword"
+    minlength="8"
+    autocomplete="new-password"
+    required
+>
 
                     <p id="passwordMessage"></p>
 
