@@ -23,10 +23,10 @@
                 <a href="products.html">Products</a>
                 <a href="categories.html">Categories</a>
                 <a href="stock.html" class="active">Stock Management</a>
-                <a href="#">Sales</a>
-                <a href="#">Expenses</a>
-                <a href="#">Reports</a>
-                <a href="#">Settings</a>
+                <a href="sales.html">Sales</a>
+                <a href="expenses.html">Expenses</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
             </nav>
 
             <button id="logoutButton">Logout</button>
@@ -80,7 +80,7 @@
             <!-- Stock Management Section -->
             <section class="dashboard-message">
 
-                <h2>Stock Overview</h2>
+        <h2>Stock Overview</h2>
 
                 <table id="stockTable">
 
@@ -101,6 +101,35 @@
                 </table>
 
             </section>
+            <!-- Stock Movement History -->
+<section id="stockHistorySection" class="dashboard-message" style="display: none;">
+
+    <h2>Stock Movement History</h2>
+
+    <p id="stockHistoryProductName"></p>
+    <button type="button" id="closeHistoryButton">
+    Close History
+</button>
+
+    <table id="stockHistoryTable">
+
+        <thead>
+            <tr>
+                <th>Movement Type</th>
+                <th>Quantity Change</th>
+                <th>Date</th>
+                <th>Recorded By</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+
+        <tbody id="stockHistoryTableBody">
+            <!-- Stock history will load here -->
+        </tbody>
+
+    </table>
+
+</section>
 
         </main>
 

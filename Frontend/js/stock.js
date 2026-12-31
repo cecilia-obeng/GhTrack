@@ -7,6 +7,12 @@ if (!token) {
 
 // Get the stock table body
 const stockTableBody = document.getElementById('stockTableBody');
+
+// Get stock history elements
+const stockHistorySection = document.getElementById('stockHistorySection');
+const stockHistoryTableBody = document.getElementById('stockHistoryTableBody');
+const stockHistoryProductName = document.getElementById('stockHistoryProductName');
+
 // Store the selected product ID
 let selectedProductId = null;
 
@@ -65,10 +71,14 @@ async function loadStock() {
                 <td>${product.low_stock_threshold}</td>
                 <td>${stockStatus}</td>
                 <td>
-                    <button class="manageStockButton" data-id="${product.product_id}">
-                        Manage Stock
-                    </button>
-                </td>
+    <button class="manageStockButton" data-id="${product.product_id}">
+        Manage Stock
+    </button>
+
+    <button class="viewHistoryButton" data-id="${product.product_id}">
+        View History
+    </button>
+</td>
             `;
 
             stockTableBody.appendChild(row);
@@ -84,6 +94,70 @@ async function loadStock() {
         `;
     }
 }
+// Close stock movement history
+document.getElementById('closeHistoryButton').addEventListener('click', () => {
+    document.getElementById('stockHistorySection').style.display = 'none';
+});
+
+// Load stock movement history for a product
+async function loadStockHistory(productId) {
+
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/products/${productId}/stock-history`,
+            {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Unable to load stock history.');
+        }
+
+        const product = currentProducts.find(
+            item => item.product_id === productId
+        );
+
+        stockHistoryProductName.textContent =
+            `Product: ${product ? product.product_name : data.product.product_name}`;
+
+        stockHistoryTableBody.innerHTML = '';
+
+        if (data.movements.length === 0) {
+            stockHistoryTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5">No stock movements recorded.</td>
+                </tr>
+            `;
+        } else {
+            data.movements.forEach(movement => {
+
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${movement.movement_type}</td>
+                    <td>${movement.quantity_change > 0 ? '+' : ''}${movement.quantity_change}</td>
+                    <td>${new Date(movement.movement_date).toLocaleString()}</td>
+                    <td>${movement.recorded_by}</td>
+                    <td>${movement.notes || '-'}</td>
+                `;
+
+                stockHistoryTableBody.appendChild(row);
+            });
+        }
+
+        stockHistorySection.style.display = 'block';
+
+    } catch (error) {
+        alert(error.message);
+        console.error('Stock history error:', error);
+    }
+}
 
 // Logout
 document.getElementById('logoutButton').addEventListener('click', () => {
@@ -91,7 +165,7 @@ document.getElementById('logoutButton').addEventListener('click', () => {
     window.location.href = 'index.html';
 });
 // Handle Manage Stock button clicks
-stockTableBody.addEventListener('click', (event) => {
+stockTableBody.addEventListener('click', async (event) => {
 
     if (event.target.classList.contains('manageStockButton')) {
 
@@ -115,6 +189,17 @@ stockTableBody.addEventListener('click', (event) => {
         manageStockForm.reset();
 
         stockProductName.value = selectedProduct.product_name;
+    }
+        // Handle View History button clicks
+    if (event.target.classList.contains('viewHistoryButton')) {
+
+        const productId = Number(event.target.dataset.id);
+
+        await loadStockHistory(productId);
+
+        stockHistorySection.scrollIntoView({
+            behavior: 'smooth'
+        });
     }
 });
 
