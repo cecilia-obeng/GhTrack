@@ -26,6 +26,7 @@ const cancelStockButton = document.getElementById('cancelStockButton');
 const stockProductName = document.getElementById('stockProductName');
 const movementType = document.getElementById('movementType');
 const quantityChange = document.getElementById('quantityChange');
+const stockNotes = document.getElementById('stockNotes');
 const stockFormMessage = document.getElementById('stockFormMessage');
 
 // Load products and their stock information
@@ -221,6 +222,8 @@ manageStockForm.addEventListener('submit', async (event) => {
 
     const movement = movementType.value;
     const quantity = Number(quantityChange.value);
+    const notes = stockNotes.value.trim();
+    
 
     if (!selectedProductId) {
         stockFormMessage.textContent = 'Please select a product.';
@@ -248,7 +251,8 @@ manageStockForm.addEventListener('submit', async (event) => {
                 },
                 body: JSON.stringify({
                     movement_type: movement,
-                    quantity_change: quantity
+                    quantity_change: quantity,
+                    notes: notes
                 })
             }
         );
