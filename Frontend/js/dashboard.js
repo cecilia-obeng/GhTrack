@@ -69,6 +69,11 @@ document.getElementById('businessWelcome').textContent =
 
         document.getElementById('lowStockProducts').textContent =
             dashboard.low_stock_products;
+  // Display business performance overview
+const overviewMessage = document.getElementById('businessOverviewMessage');
+
+overviewMessage.textContent =
+    `Your business has generated ${formatCurrency(dashboard.total_revenue)} in revenue, with a net profit of ${formatCurrency(dashboard.net_profit)}. You currently have ${dashboard.total_products} products, with ${dashboard.low_stock_products} requiring restocking.`;          
 
     } catch (error) {
 
