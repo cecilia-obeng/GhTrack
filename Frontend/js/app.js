@@ -64,3 +64,12 @@ setTimeout(function () {
 
 });
 }
+// Handle logout on every page that has a logout button
+const logoutButton = document.getElementById('logoutButton');
+
+if (logoutButton) {
+    logoutButton.addEventListener('click', function () {
+        localStorage.removeItem('ghtrackToken');
+        window.location.href = 'index.html';
+    });
+}

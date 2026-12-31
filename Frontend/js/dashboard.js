@@ -87,12 +87,3 @@ overviewMessage.textContent =
 // Load dashboard when the page opens
 loadDashboard();
 
-
-// Logout functionality
-document.getElementById('logoutButton').addEventListener('click', function () {
-
-    localStorage.removeItem('ghtrackToken');
-
-    window.location.href = 'index.html';
-
-});
