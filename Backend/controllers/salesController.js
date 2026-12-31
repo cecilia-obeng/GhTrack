@@ -20,7 +20,7 @@ export const createSale = async (req, res) => {
             message: 'A valid payment method is required.'
         });
     }
-
+    
     // Validate product IDs and quantities
     for (const item of items) {
         if (

@@ -121,7 +121,7 @@ export const createProduct = async (req, res) => {
                     businessId,
                     result.insertId,
                     userId,
-                    'adjustment',
+                    'opening',
                     productQuantity,
                     'Opening stock - initial product quantity.'
                 ]

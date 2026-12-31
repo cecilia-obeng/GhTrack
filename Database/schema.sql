@@ -141,6 +141,7 @@ CREATE TABLE stock_movements (
     user_id INT NOT NULL,
     movement_type ENUM(
         'purchase',
+        'opening',
         'sale',
         'adjustment',
         'return'
