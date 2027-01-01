@@ -180,7 +180,9 @@ export const getSales = async (req, res) => {
                 s.sale_date,
                 u.full_name AS recorded_by
              FROM sales s
-             JOIN users u ON s.user_id = u.user_id
+             JOIN users u
+                 ON s.user_id = u.user_id
+                 AND s.business_id = u.business_id
              WHERE s.business_id = ?
              ORDER BY s.sale_date DESC`,
             [businessId]
@@ -200,7 +202,9 @@ export const getSales = async (req, res) => {
                     si.unit_price,
                     si.unit_cost
                  FROM sale_items si
-                 JOIN products p ON si.product_id = p.product_id
+                 JOIN products p
+                     ON si.product_id = p.product_id
+                     AND si.business_id = p.business_id
                  WHERE si.business_id = ?
                  AND si.sale_id IN (${placeholders})`,
                 [businessId, ...saleIds]
