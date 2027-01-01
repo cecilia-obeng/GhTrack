@@ -1278,3 +1278,114 @@ body {
         padding: 20px;
     }
 }
+/* REGISTRATION PAGE STYLING */
+
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: #f4f6fb;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 550px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h1 {
+    font-size: 28px;
+    color: #14213d;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#registerForm h3 {
+    color: #14213d;
+    font-size: 18px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+#registerForm label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+}
+
+#registerForm input,
+#registerForm select,
+#registerForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #ffffff;
+}
+
+#registerForm input:focus,
+#registerForm select:focus,
+#registerForm textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#registerForm textarea {
+    resize: vertical;
+}
+
+#registerForm button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#registerForm button:hover {
+    background-color: #1d4ed8;
+}
+
+#registerMessage {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .auth-container {
+        padding: 20px 15px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-card h1 {
+        font-size: 24px;
+    }
+}

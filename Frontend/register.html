@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | GhTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <h1>Create Your GhTrack Account</h1>
+            <p>Register your business and start managing it smarter.</p>
+
+            <form id="registerForm">
+
+                <h3>Business Information</h3>
+
+                <label for="businessName">Business Name</label>
+                <input type="text" id="businessName" required>
+
+                <label for="businessType">Business Type</label>
+                <select id="businessType">
+                    <option value="">Select business type</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Grocery">Grocery</option>
+                    <option value="Retail">Retail</option>
+                    <option value="Wholesale">Wholesale</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="businessEmail">Business Email</label>
+                <input type="email" id="businessEmail" required>
+
+                <label for="businessPhone">Phone Number</label>
+                <input type="tel" id="businessPhone">
+
+                <label for="businessAddress">Business Address</label>
+                <textarea id="businessAddress" rows="3"></textarea>
+
+                <h3>Owner Information</h3>
+
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" required>
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit">Create Account</button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+
+            <p class="register-link">
+                Already have an account?
+                <a href="index.html">Login here</a>
+            </p>
+
+        </section>
+    </main>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>
