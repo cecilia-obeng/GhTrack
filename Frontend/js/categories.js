@@ -15,7 +15,7 @@ let currentCategories = [];
 // Load categories from the backend
 async function loadCategories() {
     try {
-        const response = await fetch('http://localhost:5000/api/categories', {
+        const response = await fetch('https://ghtrack.onrender.com/api/categories', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -115,8 +115,8 @@ addCategoryForm.addEventListener('submit', async (event) => {
 
     // Determine whether we are adding or editing
     const url = editingCategoryId
-        ? `http://localhost:5000/api/categories/${editingCategoryId}`
-        : 'http://localhost:5000/api/categories';
+        ? `https://ghtrack.onrender.com/api/categories/${editingCategoryId}`
+        : 'https://ghtrack.onrender.com/api/categories';
 
     const method = editingCategoryId ? 'PUT' : 'POST';
 
@@ -198,7 +198,7 @@ categoriesTableBody.addEventListener('click', async (event) => {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/categories/${categoryId}`,
+                `https://ghtrack.onrender.com/api/categories/${categoryId}`,
                 {
                     method: 'DELETE',
                     headers: {

@@ -24,7 +24,7 @@ registerForm.addEventListener('submit', async function (event) {
     }
 
     try {
-        const response = await fetch('http://localhost:5000/api/businesses/register', {
+        const response = await fetch('https://ghtrack.onrender.com/api/businesses/register', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

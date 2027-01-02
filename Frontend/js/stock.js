@@ -32,7 +32,7 @@ const stockFormMessage = document.getElementById('stockFormMessage');
 // Load products and their stock information
 async function loadStock() {
     try {
-        const response = await fetch('http://localhost:5000/api/products', {
+        const response = await fetch('https://ghtrack.onrender.com/api/products', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -105,7 +105,7 @@ async function loadStockHistory(productId) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/products/${productId}/stock-history`,
+            `https://ghtrack.onrender.com/api/products/${productId}/stock-history`,
             {
                 method: 'GET',
                 headers: {
@@ -242,7 +242,7 @@ manageStockForm.addEventListener('submit', async (event) => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/products/${selectedProductId}/stock`,
+            `https://ghtrack.onrender.com/api/products/${selectedProductId}/stock`,
             {
                 method: 'POST',
                 headers: {

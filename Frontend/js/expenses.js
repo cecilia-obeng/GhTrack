@@ -43,7 +43,7 @@ expenseForm.addEventListener('submit', async (event) => {
     }
 
     try {
-        const response = await fetch('http://localhost:5000/api/expenses', {
+        const response = await fetch('https://ghtrack.onrender.com/api/expenses', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -63,7 +63,7 @@ expenseForm.addEventListener('submit', async (event) => {
         expenseForm.reset();
         addExpenseSection.style.display = 'none';
         expenseFormMessage.textContent = '';
-        
+
 await loadExpensesHistory();
     } catch (error) {
         console.error('Expense recording error:', error);
@@ -73,7 +73,7 @@ await loadExpensesHistory();
 // Load expenses history from the backend
 async function loadExpensesHistory() {
     try {
-        const response = await fetch('http://localhost:5000/api/expenses', {
+        const response = await fetch('https://ghtrack.onrender.com/api/expenses', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`

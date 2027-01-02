@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://ghtrack.onrender.com/api';
 const token = localStorage.getItem('ghtrackToken');
 
 // Redirect users who are not logged in

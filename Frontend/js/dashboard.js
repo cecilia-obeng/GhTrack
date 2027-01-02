@@ -16,7 +16,7 @@ async function loadDashboard() {
 
     try {
 
-        const response = await fetch('http://localhost:5000/api/dashboard', {
+        const response = await fetch('https://ghtrack.onrender.com/api/dashboard', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -25,7 +25,7 @@ async function loadDashboard() {
 
         const data = await response.json();
         // Get the current user's business information
-const userResponse = await fetch('http://localhost:5000/api/auth/me', {
+const userResponse = await fetch('https://ghtrack.onrender.com/api/auth/me', {
     headers: {
         'Authorization': `Bearer ${token}`
     }

@@ -26,7 +26,7 @@ let saleItems = [];
 // Load products from the backend
 async function loadProducts() {
     try {
-        const response = await fetch('http://localhost:5000/api/products', {
+        const response = await fetch('https://ghtrack.onrender.com/api/products', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -208,7 +208,7 @@ recordSaleForm.addEventListener('submit', async (event) => {
     };
 
     try {
-        const response = await fetch('http://localhost:5000/api/sales', {
+        const response = await fetch('https://ghtrack.onrender.com/api/sales', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -243,7 +243,7 @@ recordSaleForm.addEventListener('submit', async (event) => {
 // Load sales history from the backend
 async function loadSalesHistory() {
     try {
-        const response = await fetch('http://localhost:5000/api/sales', {
+        const response = await fetch('https://ghtrack.onrender.com/api/sales', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`

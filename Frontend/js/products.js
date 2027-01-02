@@ -16,7 +16,7 @@ async function loadProducts() {
 
     try {
 
-        const response = await fetch('http://localhost:5000/api/products', {
+        const response = await fetch('https://ghtrack.onrender.com/api/products', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -83,7 +83,7 @@ async function loadCategories() {
 
     try {
 
-        const response = await fetch('http://localhost:5000/api/categories', {
+        const response = await fetch('https://ghtrack.onrender.com/api/categories', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -171,8 +171,8 @@ document.getElementById('addProductForm').addEventListener('submit', async funct
 
         const response = await fetch(
     editingProductId
-        ? `http://localhost:5000/api/products/${editingProductId}`
-        : 'http://localhost:5000/api/products',
+        ? `https://ghtrack.onrender.com/api/products/${editingProductId}`
+        : 'https://ghtrack.onrender.com/api/products',
     {
         method: editingProductId ? 'PUT' : 'POST',
         headers: {
@@ -232,7 +232,7 @@ document.getElementById('productsTableBody').addEventListener('click', async fun
 
     try {
 
-        const response = await fetch('http://localhost:5000/api/products', {
+        const response = await fetch('https://ghtrack.onrender.com/api/products', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -295,7 +295,7 @@ document.getElementById('productsTableBody').addEventListener('click', async fun
 
     try {
 
-        const response = await fetch(`http://localhost:5000/api/products/${productId}`, {
+        const response = await fetch(`https://ghtrack.onrender.com/api/products/${productId}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${token}`

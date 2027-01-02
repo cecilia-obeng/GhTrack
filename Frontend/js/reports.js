@@ -13,7 +13,7 @@ function formatCurrency(amount) {
 // Load financial summary
 async function loadFinancialSummary() {
     try {
-        const response = await fetch('http://localhost:5000/api/dashboard', {
+        const response = await fetch('https://ghtrack.onrender.com/api/dashboard', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -57,7 +57,7 @@ async function loadLowStockReport() {
     const tableBody = document.getElementById('lowStockTableBody');
 
     try {
-        const response = await fetch('http://localhost:5000/api/products/low-stock', {
+        const response = await fetch('https://ghtrack.onrender.com/api/products/low-stock', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`
